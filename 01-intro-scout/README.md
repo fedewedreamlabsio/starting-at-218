@@ -1,6 +1,8 @@
 # Intro Scout
 
-Download [the collection](https://github.com/fedewedreamlabsio/starting-at-218/archive/refs/heads/main.zip), extract it and open this folder’s `index.html`. No install or server. The first five cards are fictional.
+**[Download Intro Scout for your browser](https://github.com/fedewedreamlabsio/starting-at-218/releases/download/v0.1.0/intro-scout.html)** and open the file. The first five cards are fictional. You can try them offline.
+
+For the instructions, app and tests in one download, [get the version 0.1.0 ZIP](https://github.com/fedewedreamlabsio/starting-at-218/releases/download/v0.1.0/intro-scout.zip), unzip it and open `01-intro-scout/index.html`.
 
 1. Choose one detail that interests you. Write a question. If it would fit the next card too, try again.
 2. Keep the card or skip it. Undo reverses your last decision. Download notes before closing the tab.
