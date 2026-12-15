@@ -1,23 +1,19 @@
 # Intro Scout
 
-**[Download Intro Scout for your browser](https://github.com/fedewedreamlabsio/starting-at-218/releases/download/v0.1.0/intro-scout.html)** and open the file. The first five cards are fictional. You can try them offline.
+[Install the panel from the repo root](../README.md). Run it from that folder. There is one database for the series.
 
-For the instructions, app and tests in one download, [get the version 0.1.0 ZIP](https://github.com/fedewedreamlabsio/starting-at-218/releases/download/v0.1.0/intro-scout.zip), unzip it and open `01-intro-scout/index.html`.
+## What I actually do
 
-1. Choose one detail that interests you. Write a question. If it would fit the next card too, try again.
-2. Keep the card or skip it. Undo reverses your last decision. Download notes before closing the tab.
-3. Clear the examples, enter a topic and choose **Open search on X**. This sends your topic to X, which may ask you to sign in.
-4. Paste one line per person, with a vertical bar between fields. The post link is optional. Do not include a bar inside the text.
+I start with **Scan verified**, then read a handful of cards. If someone wants introductions in a city where I know nobody, I skip them. When a founder mentions finding clients for freelancers, I have a question. How do you know which company needs somebody *this week*? I open the original, read the thread and decide whether to reply on X.
 
-```text
-@sample_one | I’m building a way for freelancers to find clients.
-@sample_two | Indie founders in Madrid, let’s connect.
-```
+## The two searches
 
-The optional filter uses the builder and invitation patterns from my original scout. It can miss relevant posts. Duplicate handles are ignored even if the earlier card was skipped. The tool keeps the first result for each handle until you clear the queue.
+- Introductions combine first-person phrases and builder roles. [The actual queries and filters](../src/x.js) are short enough to change. Edit both the search terms and the local checks together if you change niches.
+- Invitations get their own 25-post allowance so a busy stream of introductions can't crowd them out. “Let's connect with other builders” can qualify. “Let's connect your wallet” doesn't qualify as an invitation.
+- **Replies** takes a post URL and searches for direct replies. Each account gets one place per thread. Closing an account removes it from pending review across the queues.
 
-This is the manual browser edition. I left out the paid API worker. Nothing is posted, followed or sent on your behalf. Your notes stay in memory unless you download a text file. Treat that file as private.
+[The scanner](../src/worker.js) starts with approximately the last hour for introductions. It saves separate search positions for verified and broader searches. A busy search can have more results than a single press reads. Searches are bounded and can miss posts. [SQLite](../src/store.js) deduplicates by author ID. The verified label reflects the search that found the author.
 
-## Check the filter
+Opening an empty queue is free. Live searches require your own X API bearer token. At [X's published post-read rate](https://docs.x.com/x-api/getting-started/pricing), a scan of 50 posts is estimated at $0.25. [The budget code](../src/spend.js) counts reads before filtering.
 
-With Node installed, run `node 01-intro-scout/test.cjs` from the repository root. Tests use fictional text and make no network calls.
+Run `npm test` to exercise the scanner without a token. `npm run queue` lists pending candidates locally. `npm run scan` prints an estimate and stops. A 401 or 403 calls for checking your app token and access. A 429 means wait before retrying. One empty search window can be normal.

@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+data/
+*.sqlite*
+*.oauth.json
+node_modules/
+carousels/
+charts/*.json
+!charts/starter.json
+.DS_Store

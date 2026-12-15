@@ -1,0 +1,18 @@
+{
+  "name": "starting-at-218",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/review.js",
+    "review": "node --env-file-if-exists=.env src/review.js",
+    "scan": "node --env-file-if-exists=.env src/cli.js scan",
+    "queue": "node --env-file-if-exists=.env src/cli.js queue",
+    "done": "node --env-file-if-exists=.env src/cli.js done",
+    "skip": "node --env-file-if-exists=.env src/cli.js skip",
+    "test": "node --test"
+  }
+}
