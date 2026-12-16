@@ -8,7 +8,7 @@ const postEntities = { '&amp;':'&', '&lt;':'<', '&gt;':'>' };
 export const decodePostText = text => text.replace(/&(?:amp|lt|gt);/g, entity=>postEntities[entity]);
 const day = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'});
 const time = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit'});
-const tools = [["Discover", [["scout", "Intro Scout", "/"], ["replies", "Replies", "/replies"]]]];
+const tools = [["Discover", [["scout", "Intro Scout", "/"], ["replies", "Replies", "/replies"]]], ["Analyze", [["activity", "Activity", "/activity"]]]];
 
 function spendMeter(spend) {
   if (!spend) return '';

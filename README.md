@@ -1,12 +1,16 @@
 # Starting at 218
 
-**Day 1 · Intro Scout** finds builders introducing themselves on X and puts their posts in a local review queue. You choose who to talk to and write the replies yourself.
+**Day 2 · Activity Tracker** compares your X posts at 1, 6, 24 and 48 hours. See how each one did against your earlier posts at the same age. Day 1’s Intro Scout and your queue stay in the same panel.
 
-**[Download Intro Scout for Day 1 (ZIP)](https://github.com/fedewedreamlabsio/starting-at-218/releases/download/v0.2.0/starting-at-218-day-01.zip)** · [Setup](#start-on-your-computer) · [API costs](#what-one-search-costs)
+**[Download the Day 2 panel (ZIP)](https://github.com/fedewedreamlabsio/starting-at-218/releases/download/v0.3.0/starting-at-218-day-02.zip)** · [Set up Activity](02-activity-tracker/) · [Use Intro Scout](01-intro-scout/)
 
-This is the panel I use to grow on X. Each release adds a tool to this repo. The code is free to download. Live searches use **your own paid X API access**. Your keys and queue stay on your computer.
+**Already using Day 1?** Stop the server, run `git pull --ff-only` in the repo if you used Git, then `npm start`. ZIP users can [move their saved history](#keep-the-same-history). Keep the existing `.env` and `data/`. Add the new Activity settings from `.env.example` when you’re ready to connect.
 
-[My first week](https://x.com/federicojan_/status/2132064709163573348) · [The $66 mistake](https://x.com/federicojan_/status/2132068370329579990) · [How Intro Scout works](01-intro-scout/)
+**New here?** Install [Node.js](https://nodejs.org/) 24 or newer. Extract the ZIP, open a terminal in the folder containing `package.json` and run `npm start`. Open [Activity](http://127.0.0.1:4330/activity) or [Intro Scout](http://127.0.0.1:4330/). [Git instructions](#start-on-your-computer) are below.
+
+The code is free. A fresh install and `npm test` use no X API reads. **Activity tracking is off by default.** Enabling it makes paid X requests every ten minutes while the server runs. [Check costs before connecting](02-activity-tracker/#what-it-costs).
+
+[My first week](https://x.com/federicojan_/status/2132064709163573348) · [The $66 mistake](https://x.com/federicojan_/status/2132068370329579990)
 
 ## 01 · Intro Scout
 
@@ -46,5 +50,13 @@ The local scout budget defaults to **$2 per UTC day**. Set `X_DAILY_BUDGET_USD=0
 Stop the server, run `git pull --ff-only` in this folder, then `npm start`. Keep `.env` and `data/` local. If moving to a fresh download, stop the old server before copying those two items. Your review history lives in `data/intros.sqlite`. Back it up privately. Never post that file or your credentials. This service listens only on 127.0.0.1.
 
 The old v0.1 HTML exercise has no worker. Start here for the scanner.
+
+## 02 · Activity Tracker
+
+Open [Activity](http://127.0.0.1:4330/activity) to track your latest 30 posts and articles. Choose one to compare its impressions, replies, likes and bookmarks with up to ten earlier items of the same kind at 1, 6, 24 and 48 hours.
+
+[Connect your X account and check the costs](02-activity-tracker/). Activity uses your own OAuth sign-in. Intro Scout uses an app bearer token. You can use either tool on its own.
+
+Tracking is off by default. When you enable it, the panel makes paid reads every ten minutes. **Set a spending limit in the X Developer Console first.** Automatic tracking can exceed the local Scout allowance. Leave the server running for the checkpoints you want to measure. A missed reading stays blank.
 
 Built by [Federico Jan](https://x.com/federicojan_).

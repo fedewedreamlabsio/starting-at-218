@@ -1,24 +1,31 @@
 import { readFileSync } from 'node:fs';
+import { snapshotDepths } from './account-activity.js';
+import { openActivityStore, ownCredentials, refreshAccountSnapshot, savedScopes, startActivity } from './activity.js';
+import { activityPage } from './activity-page.js';
 import { createServer } from 'node:http';
 import { dailyBudget, dbPath, integer, scannerCredentials } from './config.js';
 import { reviewPage } from './review-page.js';
-import { openSpendStore, price, rates, readLimit, spendSummary } from './spend.js';
+import { canSpend, openSpendStore, price, rates, readLimit, spendSummary } from './spend.js';
 import { closeCandidate, openStore, pendingCandidates, pendingReplies, postReadsUsed, recentThreads } from './store.js';
 import { maxScanReads, scan } from './worker.js';
-import { fetchSearchPage, threadIdFromUrl } from './x.js';
+import { fetchAccountPosts, fetchSearchPage, threadIdFromUrl } from './x.js';
 
 const host = '127.0.0.1';
 const port = integer(process.env.REVIEW_PORT, 'REVIEW_PORT', 4330, 1, 65_535);
 const origin = `http://${host}:${port}`;
 const db = openStore(dbPath);
+openActivityStore(db);
 let stopActivity;
 openSpendStore(db);
 const budget = dailyBudget();
 const dailyLimit = readLimit(db, budget);
 const spend = () => spendSummary(db, budget);
+const snapshotRoutes = { '/activity/snapshot': { label: 'Refresh last 300', depth: snapshotDepths.quick },
+  '/activity/snapshot/full': { label: 'Refresh all 3,200', depth: snapshotDepths.full } };
 const activeAudits = new Map();
 const assets = new Map([
   ['/review.css', 'text/css'],
+  ['/activity.css', 'text/css'],
   ['/review-client.js', 'text/javascript'],
   ['/workspace.js', 'text/javascript'],
 ].map(([path, type]) => [path, [type, readFileSync(new URL('.' + path, import.meta.url))]]));
@@ -93,6 +100,14 @@ async function handle(request, response) {
     if (asset) return send(response, 200, asset[1], asset[0]);
     const notice = url.searchParams.get('notice')?.slice(0, 200);
     if (path === '/' || path === '/all') return show(response, { verifiedOnly: path === '/', notice });
+    const activity = /^\/activity(?:\/(\d{1,20}))?$/.exec(path);
+    if (activity) {
+      response.setHeader('Content-Security-Policy', reviewPolicy + "; img-src 'self'; font-src 'self'");
+      const page = activityPage(db, url.searchParams, activity[1], undefined,
+        { spend: spend(), snapshots: Object.entries(snapshotRoutes).map(([action, { label, depth }]) =>
+          ({ action, label, mills: depth * rates.owned, can: canSpend(db, budget, depth * rates.owned) })) });
+      return page ? send(response, 200, page, 'text/html') : send(response, 404, 'Tracked post not found.');
+    }
     const replyView = /^\/replies(?:\/(\d{1,20})(\/all)?)?$/.exec(path);
     if (replyView) return show(response, { replies: true, threadId: replyView[1], verifiedOnly: !replyView[2], notice });
   }
@@ -100,6 +115,11 @@ async function handle(request, response) {
   if (request.method !== 'POST') return send(response, 404, 'Page not found.');
   if (request.headers.origin !== origin) return send(response, 403, 'This action requires the local review page.');
 
+  if (Object.hasOwn(snapshotRoutes, path)) {
+    const { depth } = snapshotRoutes[path];
+    if (canSpend(db, budget, depth * rates.owned)) await refreshAccountSnapshot(db, depth);
+    return redirect(response, '/activity#account');
+  }
   if (path === '/replies') {
     const form = await readForm(request);
     const postUrl = form?.get('postUrl');
@@ -133,6 +153,7 @@ const server = createServer((request, response) => {
 });
 
 server.listen(port, host, () => {
+  stopActivity = startActivity(db);
   console.log(`Starting at 218 is ready at ${origin}/`);
 });
 server.on('close', () => {
