@@ -1,6 +1,13 @@
-# Intro Scout
+# Day 1 · Intro Scout + Replies
 
 [Install the panel from the repo root](../README.md). Run it from that folder. There is one database for the series.
+
+## Start with one conversation
+
+1. Set the [app bearer token](../README.md#connect-only-what-you-use), restart and open [Intro Scout](http://127.0.0.1:4330/).
+2. Press **Scan verified** once. Check who made it through the filters. **All candidates** has its own paid **Scan all** button.
+3. Open **Original post** to read the conversation. **Skip** and **Done** record local decisions. You still write any reply yourself. Use focus view and press **J** or **K** to move between posts.
+4. To find people who responded to one post, open [Replies](http://127.0.0.1:4330/replies) and paste its X URL. Opening a saved thread is free. Scanning for replies makes a new paid request.
 
 ## What I actually do
 

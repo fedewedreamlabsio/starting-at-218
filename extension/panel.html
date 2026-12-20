@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Breakouts for X</title>
+    <link rel="icon" href="icons/32.png" />
+    <link rel="stylesheet" href="panel.css" />
+    <script defer src="model.js"></script>
+    <script defer src="local-store.js"></script>
+    <script defer src="sample.js"></script>
+    <script defer src="ui.js"></script>
+    <script defer src="snapshot.js"></script>
+    <script defer src="panel.js"></script>
+  </head>
+  <body>
+    <div id="app"><p class="loading">Opening Breakouts…</p></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="finder" aria-labelledby="finder-title">
+      <div class="detail-title">
+        <h2 id="finder-title">Find a post</h2>
+        <button class="square" type="button" aria-label="Close search">✕</button>
+      </div>
+      <input
+        id="query"
+        type="search"
+        placeholder="Post text or @creator"
+        autocomplete="off"
+        maxlength="160"
+        aria-label="Search session and saved posts"
+      />
+      <div class="found" role="status"></div>
+      <div class="hits"></div>
+    </dialog>
+    <dialog id="insight" aria-labelledby="insight-title"></dialog>
+    <dialog id="confirm" aria-labelledby="question">
+      <form method="dialog">
+        <h2 id="question"></h2>
+        <p id="details"></p>
+        <div class="buttons">
+          <button autofocus value="cancel">Cancel</button><button class="danger" value="ok">Remove</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

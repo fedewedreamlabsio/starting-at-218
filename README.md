@@ -1,30 +1,25 @@
 # Starting at 218
 
-**Day 2 · Activity Tracker** compares your X posts at 1, 6, 24 and 48 hours. See how each one did against your earlier posts at the same age. Day 1’s Intro Scout and your queue stay in the same panel.
+I started with 218 followers on X. These are the tools I use to find people, study posts and decide what to try next. You write the replies and publish the posts yourself.
 
-**[Download the Day 2 panel (ZIP)](https://github.com/fedewedreamlabsio/starting-at-218/releases/download/v0.3.0/starting-at-218-day-02.zip)** · [Set up Activity](02-activity-tracker/) · [Use Intro Scout](01-intro-scout/)
+**[Download all six days (ZIP)](https://github.com/fedewedreamlabsio/starting-at-218/releases/download/v0.7.0/starting-at-218-day-06.zip)** · [Install](#start-on-your-computer) · [Update](#keep-the-same-history) · [API costs](#what-it-costs)
 
-**Already using Day 1?** Stop the server, run `git pull --ff-only` in the repo if you used Git, then `npm start`. ZIP users can [move their saved history](#keep-the-same-history). Keep the existing `.env` and `data/`. Add the new Activity settings from `.env.example` when you’re ready to connect.
+Try [Chart Studio](06-bookmark-review/#chart-studio) first. Change a label and export your first chart without signing in. If you only want [Breakouts for X](https://chromewebstore.google.com/detail/breakouts-for-x/ngogebkjlpplflajpbmcfknkpanjpjja), install it directly in Chrome.
 
-**New here?** Install [Node.js](https://nodejs.org/) 24 or newer. Extract the ZIP, open a terminal in the folder containing `package.json` and run `npm start`. Open [Activity](http://127.0.0.1:4330/activity) or [Intro Scout](http://127.0.0.1:4330/). [Git instructions](#start-on-your-computer) are below.
+| Day | Tool and guide | What I use it for | Estimated X API cost |
+| --- | --- | --- | --- |
+| 01 | [Intro Scout + Replies](01-intro-scout/) | Who should I talk to today? | Up to $0.25 per scan |
+| 02 | [Activity Tracker](02-activity-tracker/) | Which post won at 6 hours? What about 24? | Optional paid tracking every 10 minutes |
+| 03 | [Breakouts for X](03-breakouts/) | Is this post taking off for this creator? | No X API key |
+| 04 | [Hook Scout](04-hook-scout/) | Which openings keep beating the writer’s usual views? | Up to $0.13 per scan |
+| 05 | [Account Audit + Growth X-ray](05-growth-xray/) | What happens if I remove the biggest post? | Up to $0.51 for 100 posts and a profile |
+| 06 | [Bookmark Review + Chart Studio](06-bookmark-review/) | What can I make from the posts I saved? | Up to $0.33 per pull. Charts work offline |
 
-The code is free. A fresh install and `npm test` use no X API reads. **Activity tracking is off by default.** Enabling it makes paid X requests every ten minutes while the server runs. [Check costs before connecting](02-activity-tracker/#what-it-costs).
+![Chart Studio with the included sample and the complete tool menu](06-bookmark-review/chart-studio.png)
 
-[My first week](https://x.com/federicojan_/status/2132064709163573348) · [The $66 mistake](https://x.com/federicojan_/status/2132068370329579990)
+## Start on your computer
 
-## 01 · Intro Scout
-
-I once replied to 14 people with the same line. Now I read the queue first. On one morning I skipped 34 of the last 50 people in it. The question I ask is simple. **Could I send this reply to the next person without changing a word?**
-
-The scanner looks for introductions and invitations to connect. Switch to **Replies** to review people responding directly to a specific post. Use **Focus view** to read one post at a time. Press **J** for the next post and **K** for the previous one. **Skip** and **Done** only update your local queue. Neither sends a message or follows anyone.
-
-### Start on your computer
-
-Install [Node.js](https://nodejs.org/) 24 or newer. No npm dependencies are required.
-
-**Using the ZIP?** Extract it and open a terminal in the folder containing `package.json`. Run `npm start` to see the panel before adding a token.
-
-**Using Git?** Run these commands in a terminal.
+Install [Node.js 24 or newer](https://nodejs.org/). No npm dependencies are required. If you downloaded the ZIP, extract it, open a terminal in the folder containing `package.json` and run `npm start`. Or use Git.
 
 ```sh
 git clone https://github.com/fedewedreamlabsio/starting-at-218.git
@@ -32,31 +27,29 @@ cd starting-at-218
 npm start
 ```
 
-Open [the panel](http://127.0.0.1:4330/). The queue starts empty. You can also run `npm test` without an account. Neither action runs a search.
+Open [the panel](http://127.0.0.1:4330/) and press **⌘ K** or **Ctrl K** to find a tool. A fresh install starts empty. You can run `npm test` without an account. Starting a fresh copy and running tests use no X API credits.
 
-1. Get the bearer token for your own app from the [X Developer Console](https://console.x.com/). You need access to Recent Search and credits for paid use. Check your account's spending settings before scanning.
-2. Stop the server with Ctrl+C. If you don't have a `.env` file, run `cp -n .env.example .env` on macOS or Linux, or `Copy-Item .env.example .env` in Windows PowerShell. Set `X_BEARER_TOKEN` in your local `.env`. Optionally add your numeric `X_SELF_USER_ID` to exclude yourself. Restart with `npm start`.
-3. Press **Scan verified** once. Check how many posts came back, how many were filtered and who reached the queue. For broader discovery open **All candidates** and use **Scan all**. That is a separate paid search.
-4. Open **Original post** for context. Leave an entry pending while you think. **Done** means reviewed. It is not a count of conversations. Decisions persist across restarts.
+### Connect only what you use
 
-### What one search costs
+1. Stop the panel with Ctrl+C. If you need X API access, copy `.env.example` to `.env` once. On macOS or Linux use `cp -n .env.example .env`. In PowerShell use `if (!(Test-Path .env)) { Copy-Item .env.example .env }`.
+2. **Intro Scout, Replies, Hook Scout and Account Audit** use the app bearer token from [your X Developer Console](https://console.x.com/). Put it in `X_BEARER_TOKEN`. Search requires Recent Search access. The numeric `X_SELF_USER_ID` lets Intro Scout skip your own posts.
+3. **Activity and Bookmarks** use your account sign-in. Follow [the OAuth setup](02-activity-tracker/#connect-your-account). For bookmark access use `npm run connect -- --bookmarks`. You can leave tracking off.
+4. Restart with `npm start`. Keep your credentials and the entire `data/` folder private. The panel listens on this computer only.
 
-An introduction scan asks for up to 25 posts from each of two searches. A thread scan can read two pages of 25. At [X's listed rate](https://docs.x.com/x-api/getting-started/pricing) of $0.005 per post, either button is an estimated **$0.25 at most**. Three full scans are about $0.75. The meter counts every post returned, even if you skip it or a filter rejects it. X usually deduplicates reads of the same post within a UTC day, so the estimate can be higher than your bill. Checking your queue uses no X API reads.
+## What it costs
 
-The local scout budget defaults to **$2 per UTC day**. Set `X_DAILY_BUDGET_USD=0` to block scout reads. The meter reserves capacity before a search and keeps the reservation if a response is lost. It's an estimate for this installation. Other apps, other copies and price changes can affect your actual bill. Check the Developer Console. There is no scheduled introduction scan.
+The code is free. The prices above are local estimates based on [X's rates](https://docs.x.com/x-api/getting-started/pricing). A standard post read is $0.005, an eligible owned read is $0.001 and a user lookup is $0.01. Prices, eligibility and duplicate reads can affect the final bill. Opening saved reports needs no new API reads.
 
-### Keep the same history
+**Activity starts off.** Enabling it makes paid reads every ten minutes while the panel runs. [Check recurring costs and snapshots](02-activity-tracker/#what-it-costs). The shared local allowance defaults to $2 per UTC day. Set `X_DAILY_BUDGET_USD=0` to block manual scans. **Automatic tracking can exceed this allowance.** Set a spending limit in the Developer Console before connecting.
 
-Stop the server, run `git pull --ff-only` in this folder, then `npm start`. Keep `.env` and `data/` local. If moving to a fresh download, stop the old server before copying those two items. Your review history lives in `data/intros.sqlite`. Back it up privately. Never post that file or your credentials. This service listens only on 127.0.0.1.
+## Keep the same history
 
-The old v0.1 HTML exercise has no worker. Start here for the scanner.
+Stop the old server before updating. Back up `.env`, `data/`, and any personal `charts/` or `carousels/` files privately.
 
-## 02 · Activity Tracker
+- **Git** — run `git pull --ff-only` in your existing checkout. Keep your settings. Add missing fields from `.env.example` only if needed.
+- **ZIP** — extract to a fresh folder. Copy your previous `.env` and `data/` into it, along with your own charts and decks. Keep the new starter chart. Start only one copy.
+- **Chrome** — keep the same extension installed so its browser storage stays in place. See the [extension guide](03-breakouts/).
 
-Open [Activity](http://127.0.0.1:4330/activity) to track your latest 30 posts and articles. Choose one to compare its impressions, replies, likes and bookmarks with up to ten earlier items of the same kind at 1, 6, 24 and 48 hours.
+Run `npm start`. Your queue decisions, Activity history and sign-in stay in the same local files. An existing `ACTIVITY_ENABLED=true` setting resumes paid tracking when you restart. The v0.1 browser exercise had no database to move.
 
-[Connect your X account and check the costs](02-activity-tracker/). Activity uses your own OAuth sign-in. Intro Scout uses an app bearer token. You can use either tool on its own.
-
-Tracking is off by default. When you enable it, the panel makes paid reads every ten minutes. **Set a spending limit in the X Developer Console first.** Automatic tracking can exceed the local Scout allowance. Leave the server running for the checkpoints you want to measure. A missed reading stays blank.
-
-Built by [Federico Jan](https://x.com/federicojan_).
+[My first week](https://x.com/federicojan_/status/2132064709163573348) · [The $66 mistake](https://x.com/federicojan_/status/2132068370329579990) · Built by [Federico Jan](https://x.com/federicojan_).

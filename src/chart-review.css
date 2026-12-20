@@ -1,0 +1,70 @@
+/* The editor uses the panel palette. The canvas retains the export colors. */
+#studio :is(.tools,.row,.switch,.exports,#list){display:flex;align-items:center;gap:8px}
+#studio :is(.switch,#list){gap:22px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto;scrollbar-width:thin}
+#studio :is(.switch,#list) button{padding:10px 0 12px;color:var(--muted);background:none;border:0;border-radius:0;border-bottom:2px solid transparent;flex:none}
+#studio :is(.switch,#list) button:hover{color:var(--ink)}
+#studio :is(.switch,#list) [aria-pressed=true]{color:var(--ink);border-color:currentColor;font-weight:580}
+#studio #list span{font:11px var(--mono);color:var(--dim)}
+#studio .workspace{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(295px,1fr);align-items:start;gap:clamp(20px,2.4vw,36px)}
+#studio .art{position:sticky;top:24px;min-width:0}
+#preview{width:100%;margin:auto;background:#f3f3f0;overflow:hidden;border-radius:9px;box-shadow:0 0 0 1px var(--line)}
+#preview.small{max-width:390px}
+#preview svg,#blowup img{display:block;width:100%;height:auto}
+#preview .item{cursor:pointer}
+#preview .item:hover,#preview .item.active{outline:3px dashed #888;outline-offset:6px}
+#studio .tools{margin-top:14px;flex-wrap:wrap}
+#phone[aria-pressed=true]{background:var(--hover);border-color:var(--dim);color:var(--ink)}
+#specs{margin-left:auto;font-size:12px;color:var(--muted)}
+#studio aside{min-width:0}
+#studio .row{justify-content:space-between;flex-wrap:wrap}
+#studio .row button,#studio .tools button,#studio details button{font-size:12px;padding:4px 10px;min-height:29px}
+#studio .tag,#dirty{color:var(--muted);font-size:12px;font-weight:510}
+#studio #caption{font-size:19px;line-height:1.35;letter-spacing:-.025em;font-weight:580;margin:8px 0 18px;white-space:pre-line}
+#studio #reply,#studio #alt{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55;color:var(--copy);margin-top:8px}
+#studio details{border-block:1px solid var(--line);padding:13px 0;margin:18px 0;font-size:13px}
+#studio details+details{border-top:none;margin-top:-18px}
+#studio details p{margin:12px 0;color:var(--muted)}
+#studio .insight{margin:20px 0}
+#studio .insight p,#studio .hint,#studio .stats p{font-size:13px;color:var(--muted);margin:6px 0}
+#studio .insight .tag{color:var(--copy);font-size:13px}
+#studio .exports{margin:16px 0;flex-wrap:wrap}
+#studio .exports .primary{flex:1}
+#studio .exports button{min-height:36px}
+#studio #status,#studio #error{font-size:13px;color:var(--copy);margin-top:12px}
+#studio #error{color:var(--bad)}
+#studio :is(#error,#status):empty{display:none}
+#edit label{display:block;color:var(--copy);font-size:13px;margin:12px 0;min-width:0}
+#edit :is(input:not([type=checkbox]),textarea,select){width:100%;display:block;margin-top:5px;font-size:14px}
+#edit input[type=checkbox]{vertical-align:middle}
+#edit textarea{resize:vertical;min-height:68px}
+#edit .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:-10px}
+#edit .actions{margin-top:12px}
+#studio #results{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+#studio .lede{color:var(--muted);margin:6px 0 22px}
+#studio .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:16px}
+#studio .stats article{padding:18px 20px}
+#studio .stats article+article{border-left:1px solid var(--line)}
+#studio .stats strong{font-size:23px;letter-spacing:-.03em;font-weight:540;display:block;margin:6px 0}
+#studio .scroll{overflow-x:auto;margin-bottom:12px}
+#studio table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+#studio :is(th,td){text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}
+#studio th{font-weight:500;color:var(--muted);font-size:12px}
+#studio :is(th,td):first-child{text-align:left;padding-left:0}
+#studio code{font:12px/1.6 var(--mono)}
+#large{background:transparent;border:0;padding:0;width:min(1440px,96vw);max-width:96vw;max-height:96dvh}
+#large::backdrop{background:#000d}
+#close{position:sticky;top:0;left:0;display:block;margin:0 0 8px auto}
+#blowup img{min-width:870px}
+@media(max-width:1010px) and (min-width:801px),(max-width:710px){
+  #studio .workspace,#studio .stats{grid-template-columns:minmax(0,1fr)}
+  #studio .art{position:static}
+  #studio .stats article+article{border-left:0;border-top:1px solid var(--line)}
+  #studio .heading{gap:12px;margin-bottom:14px}
+}
+@media(max-width:520px){
+  #studio .heading{flex-direction:column}
+  #studio .heading a{min-height:30px;padding:0;border:0;background:none}
+  #studio .tools button{padding:5px 8px}
+  #specs{font-size:11px}
+  #edit :is(input:not([type=checkbox]),textarea,select){font-size:16px}
+}

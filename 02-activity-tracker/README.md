@@ -1,4 +1,4 @@
-# Activity Tracker
+# Day 2 · Activity Tracker
 
 [Back to the panel](../README.md) · [Setup](#connect-your-account) · [Costs](#what-it-costs)
 
@@ -30,7 +30,7 @@ ACTIVITY_ENABLED=false
 4. Run `npm run connect`. Open the link it prints, check the account and approve read access. The panel asks for `tweet.read`, `users.read` and `offline.access` on first connection. Return to the terminal to confirm the sign-in was saved. Keep your credentials and the entire `data/` folder private.
 5. When you’re ready to pay for reads, change `ACTIVITY_ENABLED` to `true` and run `npm start`. Open [Activity](http://127.0.0.1:4330/activity) and check **Last reading** and **Next check**. To stop tracking, stop the server. To use the panel without background reads, set `ACTIVITY_ENABLED=false` and restart.
 
-You can leave `X_BEARER_TOKEN` empty if you only want Activity. That token is for Intro Scout. The [X authentication guide](https://docs.x.com/fundamentals/developer-apps) explains each credential.
+You can leave `X_BEARER_TOKEN` empty if you only want Activity. The [X authentication guide](https://docs.x.com/fundamentals/developer-apps) explains each credential.
 
 ## What it costs
 

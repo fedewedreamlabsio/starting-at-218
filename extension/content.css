@@ -1,0 +1,66 @@
+/* Share the row with X's controls without adding a separate line. */
+article span[data-xbr-views] {
+  display: inline-flex !important;
+  flex: 1 1 0% !important;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+  white-space: nowrap;
+  font: 400 13px/1.2 -apple-system, system-ui, sans-serif;
+  color: #777;
+  direction: ltr;
+  cursor: default;
+}
+
+article[data-xbr-focus] {
+  scroll-margin-top: min(184px, 28vh) !important;
+  box-shadow: inset 3px 0 #289e78 !important;
+  background-color: #0696690a !important;
+}
+article[data-xbr-focus]:has(> [data-xbr-flag='pace']) {
+  box-shadow: inset 3px 0 #ce902c !important;
+  background-color: #e7a4130a !important;
+}
+
+/* Self-contained contrast on Light, Dim and Lights out timelines. */
+article > [data-xbr-flag] {
+  --xbr-ink: #00684a;
+  --xbr-surface: #eaf6f0;
+  display: inline-flex !important;
+  align-items: center !important;
+  align-self: flex-start !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  border-radius: 6px !important;
+  padding: 4px 8px !important;
+  margin: 0 0 7px !important;
+  font:
+    600 12.5px/1.35 -apple-system,
+    system-ui,
+    sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.01em !important;
+  cursor: pointer !important;
+  color: var(--xbr-ink) !important;
+  background: var(--xbr-surface) !important;
+  direction: ltr !important;
+}
+article > [data-xbr-flag='pace'] {
+  --xbr-ink: #874c09;
+  --xbr-surface: #fcf3e5;
+}
+article > [data-xbr-flag='creator'][data-xbr-night] {
+  --xbr-ink: #83dcb6;
+  --xbr-surface: #11251e;
+}
+article > [data-xbr-flag='pace'][data-xbr-night] {
+  --xbr-ink: #efc184;
+  --xbr-surface: #282118;
+}
+article > [data-xbr-flag]:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent) !important;
+}
+article > [data-xbr-flag]:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: 3px !important;
+}

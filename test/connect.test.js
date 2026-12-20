@@ -11,7 +11,7 @@ import { authorizeUrl, codeFromRedirect, connectScopes, exchangeCode, listenForC
 test('a fresh Activity sign-in requests read access and renewal through PKCE', () => {
   const scopes = connectScopes();
   assert.ok(['tweet.read','users.read','offline.access'].every(s => scopes.includes(s)));
-  assert.ok(scopes.every(s => ['tweet.read','users.read','offline.access'].includes(s)));
+  assert.ok(scopes.every(s => ['tweet.read','users.read','offline.access','bookmark.read'].includes(s)));
   assert.equal(new Set(scopes).size,scopes.length);
   const redirectUri = 'http://127.0.0.1:4331/callback';
   const url = new URL(authorizeUrl({ clientId: 'test', redirectUri, state: 'expected', challenge: 'proof', scopes }));
@@ -69,4 +69,11 @@ test('changing the configured user cannot overwrite an existing account during s
   assert.equal(result.status,2);
   assert.match(result.stderr,/differs from the saved sign-in/);
   assert.equal(readFileSync(saved,'utf8'),content);
+});
+
+test('bookmark access is opt-in and a later reconnection keeps the saved permission', () => {
+  assert.deepEqual(connectScopes(), ['tweet.read', 'users.read', 'offline.access']);
+  const withBookmarks = connectScopes(undefined, true);
+  assert.deepEqual(withBookmarks, [...connectScopes(), 'bookmark.read']);
+  assert.deepEqual(connectScopes(withBookmarks), withBookmarks);
 });

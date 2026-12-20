@@ -1,6 +1,6 @@
 {
   "name": "starting-at-218",
-  "version": "0.3.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,6 +14,7 @@
     "done": "node --env-file-if-exists=.env src/cli.js done",
     "skip": "node --env-file-if-exists=.env src/cli.js skip",
     "test": "node --test",
-    "connect": "node --env-file-if-exists=.env src/connect-cli.js"
+    "connect": "node --env-file-if-exists=.env src/connect-cli.js",
+    "xray": "node --env-file-if-exists=.env src/xray-cli.js"
   }
 }

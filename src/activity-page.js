@@ -132,7 +132,7 @@ export function activityPage(db, params, id, now = Date.now(), options = {}) {
   return reviewShell('Activity', 'activity', `<div data-activity>
     <header class="activity-masthead">
       <div class="heading"><div><h1>Activity</h1><p>${descriptions[view]}</p></div>${statusLine}</div>
-      ${!polling?`<details class="tracking-help"${success?'':' open'}><summary>Background tracking is off</summary><p>Follow the <a href="https://github.com/fedewedreamlabsio/starting-at-218/tree/v0.3.0/02-activity-tracker" target="_blank" rel="noreferrer">Activity setup guide ↗</a>. Add your numeric X user ID and OAuth client details to <code>.env</code>, then run <code>npm run connect</code>.</p><p>Set a spending limit in the X Developer Console before enabling <code>ACTIVITY_ENABLED=true</code> and restarting. The tracker makes paid reads every ten minutes and can exceed the local Scout allowance.</p></details>`:''}
+      ${!polling?`<details class="tracking-help"${success?'':' open'}><summary>Background tracking is off</summary><p>Follow the <a href="https://github.com/fedewedreamlabsio/starting-at-218/tree/main/02-activity-tracker" target="_blank" rel="noreferrer">Activity setup guide ↗</a>. Add your numeric X user ID and OAuth client details to <code>.env</code>, then run <code>npm run connect</code>.</p><p>Set a spending limit in the X Developer Console before enabling <code>ACTIVITY_ENABLED=true</code> and restarting. The tracker makes paid reads every ten minutes and can exceed the local Scout allowance.</p></details>`:''}
     </header>
     ${accountOverview(db, end, phase, options)}
     <div class="activity-window toolbar">

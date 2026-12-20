@@ -4,10 +4,12 @@ import { createServer } from 'node:http';
 const defaults = ['tweet.read', 'users.read', 'offline.access'];
 
 // Everything already saved is asked for again, so the new sign-in never ends up narrower than the old one.
-export function connectScopes(saved) {
+export function connectScopes(saved, bookmarks = false) {
   const list = typeof saved === 'string' ? saved.split(/\s+/) : Array.isArray(saved) ? saved : [];
   const kept = list.filter(scope => typeof scope === 'string' && /^[a-z]+(?:\.[a-z]+)+$/.test(scope));
-  return [...new Set([...kept, ...defaults])];
+  const scopes = new Set([...kept, ...defaults]);
+  if (bookmarks) scopes.add('bookmark.read');
+  return [...scopes];
 }
 
 export function authorizeUrl({ clientId, redirectUri, scopes, state, challenge }) {

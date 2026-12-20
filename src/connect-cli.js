@@ -23,7 +23,7 @@ async function main() {
   const state = randomBytes(16).toString('base64url');
   const verifier = randomBytes(48).toString('base64url');
   const challenge = createHash('sha256').update(verifier).digest('base64url');
-  const scopes = connectScopes(saved.scopes ?? saved.scope);
+  const scopes = connectScopes(saved.scopes ?? saved.scope, process.argv.includes('--bookmarks'));
   const link = authorizeUrl({ clientId, redirectUri, scopes, state, challenge });
   const local = localCallback(redirectUri);
   let listener = null;
@@ -51,7 +51,8 @@ async function main() {
   console.log(`\nConnected and saved. X granted: ${token.scopes.join(', ')}.`);
   if (missing.length) console.log(`X did not grant: ${missing.join(', ')}. Whatever needs those will not work until you run this again and X grants them.`);
   if (!token.refresh_token) console.log('X gave no renewal token, so this sign-in lasts about two hours.');
-  console.log('Open Activity for setup. Enabling background tracking makes paid X reads every ten minutes.');
+  console.log('Activity makes paid reads every ten minutes only when enabled.');
+  if (token.scopes.includes('bookmark.read')) console.log('Open Bookmarks to review the estimated price before refreshing.');
 }
 
 await main().catch((error) => {

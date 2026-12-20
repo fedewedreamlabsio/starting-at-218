@@ -1,0 +1,152 @@
+{
+  "layout": "map",
+  "sample": true,
+  "shell": "How to procrastinate",
+  "blank": "like a pro",
+  "axes": {
+    "left": "Looks lazy",
+    "right": "Looks like work",
+    "top": "5 minutes",
+    "bottom": "All week"
+  },
+  "corners": {
+    "topLeft": "Quick break",
+    "topRight": "Warming up",
+    "bottomLeft": "On holiday",
+    "bottomRight": "Top performer"
+  },
+  "method": "A solo founder’s field guide. All placements are for the joke.",
+  "handle": "@you",
+  "items": [
+    {
+      "icon": "bot",
+      "name": "AI agent",
+      "note": "Plans my day off",
+      "x": 85,
+      "y": 10
+    },
+    {
+      "icon": "coffee",
+      "name": "Coffee #4",
+      "x": 12,
+      "y": 92
+    },
+    {
+      "icon": "phone",
+      "name": "Check the score",
+      "x": 36,
+      "y": 87
+    },
+    {
+      "icon": "heart",
+      "name": "Pet the dog",
+      "x": 21,
+      "y": 76
+    },
+    {
+      "icon": "chat",
+      "name": "Send a meme",
+      "x": 11,
+      "y": 60
+    },
+    {
+      "icon": "search",
+      "name": "Check the fridge",
+      "note": "No updates",
+      "x": 36,
+      "y": 62
+    },
+    {
+      "icon": "chart",
+      "name": "Refresh Stripe",
+      "x": 86,
+      "y": 91
+    },
+    {
+      "icon": "bell",
+      "name": "Clear badges",
+      "x": 62,
+      "y": 88
+    },
+    {
+      "icon": "cursor",
+      "name": "Change font",
+      "x": 76,
+      "y": 75
+    },
+    {
+      "icon": "check",
+      "name": "Rewrite to-do list",
+      "x": 85,
+      "y": 60
+    },
+    {
+      "icon": "mail",
+      "name": "Inbox zero",
+      "x": 60,
+      "y": 63
+    },
+    {
+      "icon": "play",
+      "name": "Just one episode",
+      "x": 18,
+      "y": 39
+    },
+    {
+      "icon": "clock",
+      "name": "Power nap",
+      "note": "3 hours",
+      "x": 39,
+      "y": 38
+    },
+    {
+      "icon": "game",
+      "name": "One last game",
+      "x": 10,
+      "y": 23
+    },
+    {
+      "icon": "people",
+      "name": "Group chat war",
+      "x": 33,
+      "y": 19
+    },
+    {
+      "icon": "window",
+      "name": "Scroll X",
+      "x": 14,
+      "y": 8
+    },
+    {
+      "icon": "pen",
+      "name": "Redesign logo",
+      "x": 64,
+      "y": 40
+    },
+    {
+      "icon": "book",
+      "name": "Buy a course",
+      "note": "On focus",
+      "x": 88,
+      "y": 38
+    },
+    {
+      "icon": "stack",
+      "name": "Switch stacks",
+      "x": 78,
+      "y": 26
+    },
+    {
+      "icon": "calendar",
+      "name": "Plan Q3",
+      "x": 58,
+      "y": 24
+    },
+    {
+      "icon": "terminal",
+      "name": "Learn Rust",
+      "x": 61,
+      "y": 9
+    }
+  ]
+}
